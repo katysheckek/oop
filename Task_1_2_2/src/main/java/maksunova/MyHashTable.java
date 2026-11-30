@@ -39,9 +39,9 @@ public class MyHashTable<K, V> {
      * инициализировать бакеты в таблице.
      *
      * @param capacity вмещаемость
-     * @return инициализированный пустой массив {@code Node<K, V>}
      * @param <K> тип ключ
      * @param <V> тип значение
+     * @return инициализированный пустой массив {@code Node<K, V>}
      */
     private static <K, V> Node<K, V>[] setBuckets(int capacity) {
         return (Node<K, V>[]) new Node[capacity];
@@ -285,8 +285,12 @@ public class MyHashTable<K, V> {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
         MyHashTable<?, ?> other = (MyHashTable<?, ?>) o;
         if (this.size != other.size) {
@@ -299,8 +303,12 @@ public class MyHashTable<K, V> {
             Object key = e.getKey();
             Object value = e.getValue();
 
-            if (!other.containsKey(key)) return false;
-            if (!Objects.equals(value, other.get(key))) return false;
+            if (!other.containsKey(key)) {
+                return false;
+            }
+            if (!Objects.equals(value, other.get(key))) {
+                return false;
+            }
         }
         return true;
     }
@@ -323,7 +331,7 @@ public class MyHashTable<K, V> {
     /**
      * Звено цепочки коллизий. Хеш хранится, чтобы не пересчитывать его при изменении.
      */
-    private static class Node<K, V> implements Map.Entry<K,V> {
+    private static class Node<K, V> implements Map.Entry<K, V> {
 
         private final int hash;
         private final K key;
@@ -382,7 +390,7 @@ public class MyHashTable<K, V> {
                 return true;
             }
 
-            return o instanceof Map.Entry<?,?> en
+            return o instanceof Map.Entry<?, ?> en
                     && Objects.equals(key, en.getKey())
                     && Objects.equals(value, en.getValue());
         }
