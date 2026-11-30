@@ -1,10 +1,10 @@
 package maksunova;
 
-import java.util.Objects;
-import java.util.Map;
-import java.util.NoSuchElementException;
 import java.util.ConcurrentModificationException;
 import java.util.Iterator;
+import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.Objects;
 
 
 /**
@@ -39,21 +39,22 @@ public class MyHashTable<K, V> {
      * инициализировать бакеты в таблице.
      *
      * @param capacity вмещаемость
-     * @return инициализированный пустой массив {@code Node<K,V>}
+     * @return инициализированный пустой массив {@code Node<K, V>}
      * @param <K> тип ключ
      * @param <V> тип значение
      */
-    private static <K,V> Node<K,V>[] setBuckets(int capacity) {
-        return (Node<K,V>[]) new Node[capacity];
+    private static <K, V> Node<K, V>[] setBuckets(int capacity) {
+        return (Node<K, V>[]) new Node[capacity];
     }
 
     /**
+     * расчитывает хэш-код для ключа.
      *
-     * @param key
-     * @return
+     * @param key ключ
+     * @return хэш-ключ
      */
     private static int hash(Object key) {
-        if(key == null) {
+        if (key == null) {
             throw new IllegalArgumentException("Key must be not null");
         }
         int ha = key.hashCode();
@@ -66,7 +67,7 @@ public class MyHashTable<K, V> {
      * @param key ключ для поиска
      * @return ноду, если ключа не оказалось, null
      */
-    public Node<K,V> getNode(K key) {
+    public Node<K, V> getNode(K key) {
         if (key == null) {
             throw new NullPointerException("Ключ не может быть null");
         }
@@ -91,7 +92,9 @@ public class MyHashTable<K, V> {
         }
         int index = hash(key) & (buckets.length - 1);
         for (Node<K, V> node = buckets[index]; node != null; node = node.next) {
-            if (key.equals(node.key)) return true;   // или Objects.equals
+            if (key.equals(node.key)) {
+                return true;   // или Objects.equals
+            }
         }
         return false;
     }
@@ -99,11 +102,11 @@ public class MyHashTable<K, V> {
     /**
      * добавление пары ключ-значение (k, v).
      *
-     * @param key
-     * @param value
+     * @param key ключ о боже
+     * @param value значение
      */
     public void put(K key, V value) {
-        Node<K,V> node = getNode(key);
+        Node<K, V> node = getNode(key);
         if (node != null) {
             node.setValue(value);
             return;
@@ -130,7 +133,9 @@ public class MyHashTable<K, V> {
         }
         int index = hash(key) & (buckets.length - 1);
         for (Node<K, V> node = buckets[index]; node != null; node = node.next) {
-            if (key.equals(node.key)) return node.value;
+            if (key.equals(node.key)) {
+                return node.value;
+            }
         }
         return null;
     }
@@ -174,7 +179,7 @@ public class MyHashTable<K, V> {
      * @param value значение
      */
     public void update(K key, V value) {
-        Node<K,V> node = getNode(key);
+        Node<K, V> node = getNode(key);
         if (node == null) {
             throw new NoSuchElementException("Ключ не найден: " + key);
         }
@@ -235,7 +240,7 @@ public class MyHashTable<K, V> {
             }
             Node<K, V> current = next;
             next = current.next != null ? current.next : nextBucketHead();
-            return (Map.Entry<K,V>) current;
+            return (Map.Entry<K, V>) current;
         }
 
         /**
@@ -257,13 +262,15 @@ public class MyHashTable<K, V> {
 
     /**
      * изменение размера таблицы при критическом значении.
+     *
+     * @param newCapacity новая длина hash таблицы
      */
     private void resize(int newCapacity) {
         // количество элементов в таблице заполняется на 75%
         // > (capacity × load factor)
         Node<K,V>[] saved = buckets;
         buckets = setBuckets(newCapacity);
-        for(Node<K,V> node : saved) {
+        for (Node<K,V> node : saved) {
             while (node != null) {
                 Node<K,V> next = node.next;
 
@@ -282,7 +289,9 @@ public class MyHashTable<K, V> {
         if (o == null || getClass() != o.getClass()) return false;
 
         MyHashTable<?, ?> other = (MyHashTable<?, ?>) o;
-        if (this.size != other.size) return false;
+        if (this.size != other.size) {
+            return false;
+        }
 
         Iterator<Map.Entry<K, V>> it = iterator();
         while (it.hasNext()) {
