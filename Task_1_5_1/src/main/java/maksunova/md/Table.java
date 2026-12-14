@@ -62,14 +62,24 @@ public class Table extends Element {
             return this;
         }
 
-        /** Максимум строк в таблице, включая строку заголовка. */
+        /**
+         * Максимум строк в таблице, включая строку заголовка.
+         *
+         * @param limit
+         * @return
+         */
         public Builder withRowLimit(int limit) {
             if (limit < 1) throw new IllegalArgumentException("Лимит должен быть >= 1");
             this.rowLimit = limit;
             return this;
         }
 
-        /** Первая добавленная строка становится заголовком. */
+        /**
+         * Первая добавленная строка становится заголовком.
+         *
+         * @param cells
+         * @return
+         */
         public Builder addRow(Object... cells) {
             if (rows.size() >= rowLimit) {
                 throw new IllegalStateException("Превышен лимит строк: " + rowLimit);
