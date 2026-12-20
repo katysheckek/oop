@@ -12,10 +12,26 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.LongConsumer;
 
+/**
+ * Потоковый поиск подстроки в тексте UTF-8.
+ */
 public class FinderSubString {
+    /**
+     * Создаёт объект для поиска подстрок.
+     */
+    public FinderSubString() {
+    }
 
     static final int BUFF_SIZE = 64 * 1000;
 
+    /**
+     * Ищет все вхождения, считая позиции в кодовых точках Unicode от нуля.
+     *
+     * @param fileName путь к файлу UTF-8
+     * @param substring искомая непустая подстрока
+     * @return позиции начала совпадений в порядке чтения
+     * @throws IOException при ошибке чтения
+     */
     public List<Long> find(String fileName, String substring) throws IOException {
 
         Objects.requireNonNull(fileName, "fileName");
@@ -30,6 +46,14 @@ public class FinderSubString {
         return result;
     }
 
+    /**
+     * Ищет все вхождения, считая позиции в кодовых точках Unicode от нуля.
+     *
+     * @param fileName путь к файлу UTF-8
+     * @param substring искомая непустая подстрока
+     * @param consumer получатель позиций совпадений
+     * @throws IOException при ошибке чтения
+     */
     public void find(String fileName, String substring, LongConsumer consumer) throws IOException {
 
         try (InputStream in = Files.newInputStream(Path.of(fileName))) {
@@ -37,6 +61,14 @@ public class FinderSubString {
         }
     }
 
+    /**
+     * Ищет все вхождения, считая позиции в кодовых точках Unicode от нуля.
+     *
+     * @param in поток данных UTF-8
+     * @param substring искомая непустая подстрока
+     * @return позиции начала совпадений в порядке чтения
+     * @throws IOException при ошибке чтения
+     */
     public List<Long> find(InputStream in, String substring) throws IOException {
 
         List<Long> result = new ArrayList<>();
@@ -44,8 +76,16 @@ public class FinderSubString {
         return result;
     }
 
-
-    public void find(InputStream inputStream, String pattern, LongConsumer onMatch) throws IOException {
+    /**
+     * Ищет все вхождения, считая позиции в кодовых точках Unicode от нуля.
+     *
+     * @param inputStream поток данных UTF-8
+     * @param pattern искомая непустая подстрока
+     * @param onMatch получатель позиций совпадений
+     * @throws IOException при ошибке чтения
+     */
+    public void find(InputStream inputStream, String pattern,
+            LongConsumer onMatch) throws IOException {
 
         Objects.requireNonNull(inputStream, "inputStream");
         Objects.requireNonNull(onMatch, "onMatch");

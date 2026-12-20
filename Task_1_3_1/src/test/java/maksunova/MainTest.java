@@ -2,12 +2,15 @@ package maksunova;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.jupiter.api.Test;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import org.junit.jupiter.api.Test;
 
+/**
+ * Проверки аргументов и вывода программы.
+ */
 public class MainTest {
 
     private final ByteArrayOutputStream outBytes = new ByteArrayOutputStream();
@@ -19,6 +22,7 @@ public class MainTest {
     private String stdout() {
         return outBytes.toString(StandardCharsets.UTF_8);
     }
+
     private String stderr() {
         return errBytes.toString(StandardCharsets.UTF_8);
     }

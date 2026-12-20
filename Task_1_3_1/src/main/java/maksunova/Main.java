@@ -3,9 +3,21 @@ package maksunova;
 import java.io.IOException;
 import java.io.PrintStream;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+/**
+ * Пример поиска подстроки в файле.
+ */
 public class Main {
+    /**
+     * Создаёт экземпляр демонстрационной программы.
+     */
+    public Main() {
+    }
+
+    /**
+     * Выводит позиции подстроки «бра» в файле input.txt.
+     *
+     * @param args аргументы командной строки, не используются
+     */
     public static void main(String[] args) {
         try {
             System.out.println(new FinderSubString().find("input.txt", "бра"));

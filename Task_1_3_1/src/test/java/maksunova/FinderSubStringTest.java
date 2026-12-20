@@ -14,6 +14,9 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+/**
+ * Проверки поиска подстроки в файлах и потоках.
+ */
 public class FinderSubStringTest {
 
     private static final String emoji = new String(Character.toChars(0x1F600));
@@ -51,7 +54,6 @@ public class FinderSubStringTest {
         assertEquals(List.of(1L, 3L), finder.find(utf8(text), emoji));
         assertEquals(List.of(2L), finder.find(utf8(text), "b"));
     }
-
 
     @Test
     void hugeGeneratedStreamIsProcessedInConstantMemory() throws IOException {
@@ -101,7 +103,5 @@ public class FinderSubStringTest {
             return n;
         }
     }
-
-
 
 }
