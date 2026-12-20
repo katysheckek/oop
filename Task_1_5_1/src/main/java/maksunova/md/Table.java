@@ -4,12 +4,34 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Таблица Markdown с заголовком.
+ */
 public class Table extends Element {
 
-    public enum Centering { LEFT, CENTER, RIGHT }
+    /**
+     * Выравнивание содержимого столбца.
+     */
+    public enum Centering {
+        /** Выравнивание по левому краю. */
+        LEFT,
+        /** Выравнивание по центру. */
+        CENTER,
+        /** Выравнивание по правому краю. */
+        RIGHT
+    }
 
+    /**
+     * Выравнивание по левому краю.
+     */
     public static final Centering CENT_LEFT = Centering.LEFT;
+    /**
+     * Выравнивание по центру.
+     */
     public static final Centering CENT_CENTER = Centering.CENTER;
+    /**
+     * Выравнивание по правому краю.
+     */
     public static final Centering CENT_RIGHT = Centering.RIGHT;
 
     private final List<Centering> centerings;
@@ -51,11 +73,26 @@ public class Table extends Element {
         return sb.append(' ').toString();
     }
 
+    /**
+     * Конструктор для сборки элемента Table.
+     */
     public static class Builder {
+        /**
+         * Начинает сборку с настройками по умолчанию.
+         */
+        public Builder() {
+        }
+
         private final List<Centering> centerings = new ArrayList<>();
         private final List<List<String>> rows = new ArrayList<>();
         private int rowLimit = Integer.MAX_VALUE;
 
+        /**
+         * Задаёт выравнивание столбцов.
+         *
+         * @param centerings выравнивание столбцов по порядку
+         * @return этот же объект для дальнейшей настройки
+         */
         public Builder withCenterings(Centering... centerings) {
             this.centerings.clear();
             this.centerings.addAll(Arrays.asList(centerings));
@@ -63,22 +100,24 @@ public class Table extends Element {
         }
 
         /**
-         * Максимум строк в таблице, включая строку заголовка.
+         * Ограничивает число строк таблицы.
          *
-         * @param limit
-         * @return
+         * @param limit максимальное число строк вместе с заголовком
+         * @return этот же объект для дальнейшей настройки
          */
         public Builder withRowLimit(int limit) {
-            if (limit < 1) throw new IllegalArgumentException("Лимит должен быть >= 1");
+            if (limit < 1) {
+                throw new IllegalArgumentException("Лимит должен быть >= 1");
+            }
             this.rowLimit = limit;
             return this;
         }
 
         /**
-         * Первая добавленная строка становится заголовком.
+         * Добавляет строку, используя первую строку как заголовок.
          *
-         * @param cells
-         * @return
+         * @param cells ячейки строки
+         * @return этот же объект для дальнейшей настройки
          */
         public Builder addRow(Object... cells) {
             if (rows.size() >= rowLimit) {
@@ -93,12 +132,19 @@ public class Table extends Element {
                 row.add(s.replace("|", "\\|"));
             }
             if (!rows.isEmpty()) {
-                while (row.size() < rows.get(0).size()) row.add("");
+                while (row.size() < rows.get(0).size()) {
+                    row.add("");
+                }
             }
             rows.add(row);
             return this;
         }
 
+        /**
+         * Собирает таблицу.
+         *
+         * @return готовый элемент Markdown
+         */
         public Table build() {
             if (rows.isEmpty()) {
                 throw new IllegalStateException("В таблице нет заголовка");

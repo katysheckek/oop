@@ -3,14 +3,19 @@ package maksunova.md;
 import java.util.Objects;
 
 /**
- *  обобщенный элемент из синтаксиса маркдаун.
+ * Базовый элемент Markdown.
  */
 public abstract class Element {
+    /**
+     * Инициализирует базовую часть элемента.
+     */
+    public Element() {
+    }
 
     /**
-     * метод перевода (serialization) элемента в String.
+     * Преобразует элемент в строку Markdown.
      *
-     * @return возвращает итоговую строку
+     * @return разметка элемента
      */
     public abstract String serialize();
 
@@ -22,7 +27,9 @@ public abstract class Element {
      */
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
+        if (this == o) {
+            return true;
+        }
         if (o == null || o.getClass() != getClass()) {
             return false;
         }

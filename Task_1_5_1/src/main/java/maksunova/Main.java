@@ -1,16 +1,25 @@
 package maksunova;
 
+import java.util.Random;
 import maksunova.md.Table;
 import maksunova.md.Text;
 
-import java.util.Random;
-
 /**
- *
+ * Пример вывода таблицы Markdown.
  */
 public class Main {
+    /**
+     * Создаёт экземпляр демонстрационной программы.
+     */
+    public Main() {
+    }
 
-
+    /**
+     * Создаёт таблицу из пяти чисел, выделяя значения больше пяти.
+     *
+     * @param random источник случайных чисел
+     * @return таблица с заголовком и пятью строками данных
+     */
     public static Table buildTable(Random random) {
         Table.Builder tableBuilder = new Table.Builder()
                 .withCenterings(Table.CENT_RIGHT, Table.CENT_LEFT)
@@ -37,8 +46,9 @@ public class Main {
     }
 
     /**
+     * Печатает таблицу случайных чисел в формате Markdown.
      *
-     * @param args
+     * @param args аргументы командной строки, не используются
      */
     public static void main(String[] args) {
         System.out.println(buildTable(new Random()).serialize());
