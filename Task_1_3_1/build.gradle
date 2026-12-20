@@ -22,6 +22,10 @@ test {
     maxHeapSize = '64m'
 }
 
+jacoco {
+    toolVersion = '0.8.14'
+}
+
 jacocoTestReport {
     dependsOn test
     reports {
