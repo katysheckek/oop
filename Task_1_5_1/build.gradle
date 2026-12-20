@@ -21,6 +21,10 @@ test {
     useJUnitPlatform()
 }
 
+jacoco {
+    toolVersion = '0.8.14'
+}
+
 jacocoTestReport {
     dependsOn test
     reports {
