@@ -43,14 +43,19 @@ class MyHashTableTest {
         Iterator<Map.Entry<K, V>> it = table.iterator();
         while (it.hasNext()) {
             Map.Entry<K, V> entry = it.next();
-            assertFalse(result.containsKey(entry.getKey()), "Повторяющийся ключ: " + entry.getKey());
+            assertFalse(result.containsKey(
+                    entry.getKey()),
+                    "Повторяющийся ключ: " + entry.getKey());
             result.put(entry.getKey(), entry.getValue());
         }
         return result;
     }
 
     /** Итератор создан и сдвинут на один элемент, затем таблицу меняют: ждём исключение. */
-    private static void assertNextFailsAfter(int size, Consumer<MyHashTable<Integer, String>> change) {
+    private static void assertNextFailsAfter(
+            int size,
+            Consumer<MyHashTable<Integer,
+                    String>> change) {
         MyHashTable<Integer, String> table = tableOf(size);
         Iterator<Map.Entry<Integer, String>> it = table.iterator();
         it.next();
@@ -223,7 +228,8 @@ class MyHashTableTest {
     @Test
     void iteratorFailsAfterStructuralChange() {
         assertNextFailsAfter(5, table -> table.put(100, "new"));
-        assertNextFailsAfter(12, table -> table.put(100, "new")); // 13-я пара запускает расширение
+        assertNextFailsAfter(12, table -> table.put(100, "new"));
+        // 13-я пара запускает расширение
         assertNextFailsAfter(5, table -> table.remove(0, "v0"));
     }
 
