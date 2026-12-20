@@ -49,6 +49,11 @@ public class FinderSubStringTest {
     }
 
     @Test
+    void findsOverlappingMatchesAfterPartialMismatch() throws IOException {
+        assertEquals(List.of(1L, 4L), finder.find(utf8("aaabaaba"), "aaba"));
+    }
+
+    @Test
     void positionsAreCountedInCodePoints() throws IOException {
         String text = "a" + emoji + "b" + emoji;
         assertEquals(List.of(1L, 3L), finder.find(utf8(text), emoji));

@@ -1,6 +1,7 @@
 package maksunova;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -25,6 +26,20 @@ public class MainTest {
 
     private String stderr() {
         return errBytes.toString(StandardCharsets.UTF_8);
+    }
+
+    @Test
+    void missingArgumentsPrintUsage() {
+        assertEquals(Main.EXIT_BAD_USAGE, Main.run(new String[0], out, err));
+        assertEquals("", stdout());
+        assertEquals("Использование: Main <файл> <подстрока>" + System.lineSeparator(), stderr());
+    }
+
+    @Test
+    void emptyPatternReportsFailure() {
+        assertEquals(Main.EXIT_FAILURE, Main.run(new String[] {"input.txt", ""}, out, err));
+        assertEquals("", stdout());
+        assertTrue(stderr().contains("Подстрока не должна быть пустой"));
     }
 
     @Test
